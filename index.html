@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 formas de amarte ❤️</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#09030a;color:white;font-family:Georgia,serif}
+canvas{display:block}
+.panel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#511022,#09030a)}
+h1{font-size:clamp(36px,8vw,65px);color:#ff789f;margin-bottom:10px}
+p{font-size:19px;line-height:1.7;max-width:570px}
+button{padding:15px 28px;border:1px solid #ff91b4;border-radius:30px;background:#c20e35;color:white;font-size:17px;cursor:pointer;margin-top:15px}
+#letter{display:none}
+#counter{position:fixed;top:18px;width:100%;text-align:center;color:#ffd2e0;z-index:2;font-size:17px;pointer-events:none}
+#caption{position:fixed;bottom:22px;width:100%;text-align:center;color:#ffb2cf;font-size:20px;z-index:2;pointer-events:none;text-shadow:0 0 15px #ff286b}
+</style>
+</head>
+<body>
+
+<div class="panel" id="intro">
+<h1>Para Daniela ❤️</h1>
+<p>Preparé algo especial para ti.</p>
+<button id="start">Encender sorpresa</button>
+</div>
+
+<div class="panel" id="letter">
+<h1>Mi amor ❤️</h1>
+<p>Te amo tanto que quise crear esto por que veia que le dabas like y trate de hacerlo espero te guste mi amor</p>
+<button id="show">Comenzar espectáculo</button>
+</div>
+
+<div id="counter">Una flor, cien maneras de decirte te amo.</div>
+<div id="caption">Para Daniela. ❤️</div>
+
+<audio id="music" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<script>
+document.getElementById("start").onclick=()=>{
+ document.getElementById("intro").style.display="none";
+ document.getElementById("letter").style.display="flex";
+ document.getElementById("music").play().catch(()=>{});
+};
+document.getElementById("show").onclick=()=>{
+ document.getElementById("letter").style.display="none";
+ window.beginShow();
+};
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x09030a);
+scene.fog=new THREE.FogExp2(0x09030a,.035);
+
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+camera.position.set(6,4.5,9);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;
+document.body.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.autoRotate=true;
+controls.autoRotateSpeed=.25;
+controls.target.set(0,1.4,0);
+controls.enabled=false;
+
+scene.add(new THREE.HemisphereLight(0xffd5e5,0x280916,2.1));
+const key=new THREE.DirectionalLight(0xffd2dc,3.5);
+key.position.set(4,8,5);
+scene.add(key);
+const glow=new THREE.PointLight(0xff174f,65,18);
+glow.position.set(-3,3,3);
+scene.add(glow);
+const goldLight=new THREE.PointLight(0xffb34f,35,15);
+goldLight.position.set(3,1,-3);
+scene.add(goldLight);
+
+const flower=new THREE.Group();
+flower.position.y=1.7;
+scene.add(flower);
+
+const red=new THREE.MeshPhysicalMaterial({color:0xa9002b,roughness:.25,clearcoat:1});
+const lightRed=new THREE.MeshPhysicalMaterial({color:0xe51b50,roughness:.22,clearcoat:1});
+const pink=new THREE.MeshPhysicalMaterial({color:0xff648e,roughness:.25,clearcoat:1});
+const green=new THREE.MeshStandardMaterial({color:0x155c30,roughness:.7});
+const gold=new THREE.MeshStandardMaterial({color:0xffc65a,metalness:.5,roughness:.3});
+
+// Tallo
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.055,.1,3.4,20),green);
+stem.position.y=-1.65;
+flower.add(stem);
+
+// Hojas
+function leaf(side,y){
+ const g=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),green);
+ g.scale.set(.42,.08,.85);
+ g.position.set(side*.34,y,0);
+ g.rotation.z=side*-.35;
+ g.rotation.y=side*.5;
+ flower.add(g);
+}
+leaf(-1,-1.05);leaf(1,-1.85);
+
+// Geometría de pétalo curvo
+function petalGeometry(){
+ const positions=[],indices=[],uvs=[];
+ const rows=24,cols=20;
+ for(let i=0;i<=rows;i++){
+  const t=i/rows;
+  for(let j=0;j<=cols;j++){
+   const u=(j/cols)*2-1;
+   const width=Math.sin(Math.PI*t)*(.12+.42*t);
+   const x=u*width;
+   const y=t*1.05;
+   const z=.22*Math.sin(Math.PI*t)+.2*u*u*Math.sin(Math.PI*t);
+   positions.push(x,y,z);
+   uvs.push(j/cols,t);
+  }
+ }
+ for(let i=0;i<rows;i++){
+  for(let j=0;j<cols;j++){
+   const a=i*(cols+1)+j,b=a+cols+1;
+   indices.push(a,b,a+1,b,b+1,a+1);
+  }
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+ geo.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));
+ geo.setIndex(indices);
+ geo.computeVertexNormals();
+ return geo;
+}
+
+const petalGeo=petalGeometry();
+const petals=[];
+const layers=[
+ {count:12,radius:.12,scale:1.05,height:0},
+ {count:10,radius:.24,scale:.85,height:-.06},
+ {count:8,radius:.34,scale:.68,height:-.13}
+];
+
+for(let layer=0;layer<layers.length;layer++){
+ const data=layers[layer];
+ for(let i=0;i<data.count;i++){
+  const pivot=new THREE.Group();
+  const angle=i/data.count*Math.PI*2+layer*.24;
+  pivot.rotation.y=angle;
+  pivot.position.y=data.height;
+  flower.add(pivot);
+
+  const mesh=new THREE.Mesh(petalGeo,[red,lightRed,pink][layer]);
+  mesh.scale.set(data.scale,data.scale,data.scale);
+  mesh.rotation.x=-1.25;
+  mesh.position.z=data.radius;
+  mesh.castShadow=true;
+  pivot.add(mesh);
+  petals.push({pivot,mesh,layer,i});
+ }
+}
+
+// Capullo central
+const core=new THREE.Mesh(new THREE.SphereGeometry(.3,32,24),red);
+core.scale.set(1,.85,1);
+core.position.y=.18;
+flower.add(core);
+
+// Centro dorado
+const center=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),gold);
+center.position.y=.25;
+flower.add(center);
+
+// Texto en sprites
+function makeText(text,color="#fff0f5"){
+ const canvas=document.createElement("canvas");
+ canvas.width=768;canvas.height=180;
+ const ctx=canvas.getContext("2d");
+ ctx.font="bold 55px Arial";
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.shadowColor="#ff2c75";
+ ctx.shadowBlur=22;
+ ctx.fillStyle=color;
+ ctx.fillText(text,384,90);
+ const texture=new THREE.CanvasTexture(canvas);
+ const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
+  map:texture,transparent:true,depthWrite:false
+ }));
+ sprite.scale.set(2.1,.49,1);
+ return sprite;
+}
+
+// 100 traducciones
+const phrases=[
+"Español: Te amo","Inglés: I love you","Francés: Je t’aime",
+"Italiano: Ti amo","Portugués: Eu te amo","Alemán: Ich liebe dich",
+"Neerlandés: Ik hou van jou","Afrikáans: Ek is lief vir jou",
+"Sueco: Jag älskar dig","Noruego: Jeg elsker deg",
+"Danés: Jeg elsker dig","Finlandés: Rakastan sinua",
+"Islandés: Ég elska þig","Irlandés: Tá grá agam duit",
+"Galés: Rwy’n dy garu di","Catalán: T’estimo",
+"Gallego: Quérote","Euskera: Maite zaitut",
+"Rumano: Te iubesc","Latín: Te amo",
+"Griego: Σ’ αγαπώ","Ruso: Я тебя люблю",
+"Ucraniano: Я тебе кохаю","Polaco: Kocham cię",
+"Checo: Miluji tě","Eslovaco: Ľúbim ťa",
+"Húngaro: Szeretlek","Croata: Volim te",
+"Serbio: Волим те","Bosnio: Volim te",
+"Esloveno: Ljubim te","Búlgaro: Обичам те",
+"Macédonio: Те сакам","Albanés: Të dua",
+"Turco: Seni seviyorum","Árabe: أحبك",
+"Hebreo: אני אוהב אותך","Persa: دوستت دارم",
+"Kurdo: Ez ji te hez dikim","Armenio: Ես քեզ սիրում եմ",
+"Georgiano: მიყვარხარ","Hindi: मैं तुमसे प्यार करता हूँ",
+"Urdu: میں تم سے محبت کرتا ہوں","Bengalí: আমি তোমাকে ভালোবাসি",
+"Punjabi: ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","Gujarati: હું તને પ્રેમ કરું છું",
+"Maratí: माझं तुझ्यावर प्रेम आहे","Nepalí: म तिमीलाई माया गर्छु",
+"Cingalés: මම ඔයාට ආදරෙයි","Tamil: நான் உன்னை காதலிக்கிறேன்",
+"Telugu: నేను నిన్ను ప్రేమిస్తున్నాను","Canarés: ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+"Malayalam: ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","Tailandés: ฉันรักคุณ",
+"Vietnamita: Anh yêu em","Indonesio: Aku cinta kamu",
+"Malayo: Saya cintakan awak","Filipino: Mahal kita",
+"Javanés: Aku tresna karo kowe","Sundanés: Abdi bogoh ka anjeun",
+"Chino: 我爱你","Cantonés: 我愛你",
+"Japonés: 愛してる","Coreano: 사랑해",
+"Mongol: Би чамд хайртай","Birmano: မင်းကိုချစ်တယ်",
+"Jemer: ខ្ញុំស្រឡាញ់អ្នក","Lao: ຂ້ອຍຮັກເຈົ້າ",
+"Maorí: Aroha ahau ki a koe","Hawaiano: Aloha wau iā ʻoe",
+"Suajili: Nakupenda","Zulú: Ngiyakuthanda",
+"Xhosa: Ndiyakuthanda","Yoruba: Mo nifẹ rẹ",
+"Igbo: A hụrụ m gị n’anya","Hausa: Ina son ka",
+"Somalí: Waan ku jeclahay","Amhárico: እወድሃለሁ",
+"Malagasy: Tiako ianao","Esperanto: Mi amas vin",
+"Luxemburgués: Ech hunn dech gär","Yidis: איך האָב דיך ליב",
+"Estonio: Ma armastan sind","Letón: Es tevi mīlu",
+"Lituano: Aš tave myliu","Bielorruso: Я цябе кахаю",
+"Vasco: Maite zaitut","Maltés: Inħobbok",
+"Kurdo sorani: خۆشم دەوێیت","Pashto: زه تا سره مینه لرم",
+"Uzbeco: Men seni sevaman","Kazajo: Мен сені сүйемін",
+"Kirguís: Мен сени сүйөм","Azerí: Mən səni sevirəm",
+"Suajili: Nakupenda","Samoano: Ou te alofa ia te oe",
+"Tahitiano: Ua here au ia oe","Fiyiano: Au domoni iko"
+];
+
+// Aparición de las 100 frases
+const wordGroup=new THREE.Group();
+scene.add(wordGroup);
+const labels=[];
+
+phrases.forEach((phrase,i)=>{
+ const sprite=makeText(phrase);
+ const angle=i*2.399;
+ const radius=2.1+(i%4)*.38;
+ const height=.35+(i%9)*.37;
+ sprite.position.set(
+  Math.cos(angle)*radius,
+  height,
+  Math.sin(angle)*radius
+ );
+ sprite.material.opacity=0;
+ sprite.scale.set(0,0,1);
+ wordGroup.add(sprite);
+ labels.push(sprite);
+});
+
+// Partículas luminosas
+const particleCount=900;
+const particlePositions=new Float32Array(particleCount*3);
+for(let i=0;i<particleCount;i++){
+ particlePositions[i*3]=(Math.random()-.5)*13;
+ particlePositions[i*3+1]=Math.random()*9-2;
+ particlePositions[i*3+2]=(Math.random()-.5)*13;
+}
+const particleGeo=new THREE.BufferGeometry();
+particleGeo.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
+const particleMat=new THREE.PointsMaterial({
+ color:0xff9cbe,size:.045,transparent:true,opacity:.8
+});
+const particles=new THREE.Points(particleGeo,particleMat);
+scene.add(particles);
+
+// Piso oscuro
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(5,64),
+ new THREE.MeshStandardMaterial({color:0x180913,roughness:.8})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.2;
+scene.add(floor);
+
+// Estado del espectáculo
+let started=false;
+let startTime=0;
+let finished=false;
+
+window.beginShow=()=>{
+ started=true;
+ startTime=performance.now();
+ controls.enabled=true;
+ document.getElementById("caption").textContent="Una flor. Cien idiomas. Un solo sentimiento. ❤️";
+};
+
+function animate(){
+ requestAnimationFrame(animate);
+ const now=performance.now();
+
+ if(started){
+  const elapsed=(now-startTime)/1000;
+
+  // Apertura progresiva de pétalos
+  petals.forEach((p,i)=>{
+   const delay=i*.13;
+   const t=Math.max(0,Math.min(1,(elapsed-delay)/2.2));
+   const ease=1-Math.pow(1-t,3);
+   p.mesh.rotation.x=-1.25+1.65*ease;
+   p.mesh.position.z=(.12+p.layer*.12)+.16*ease;
+  });
+
+  // 100 mensajes, uno cada 0.48 segundos
+  const visible=Math.min(100,Math.floor(Math.max(0,elapsed-1)*2.1));
+  labels.forEach((label,i)=>{
+   const t=Math.max(0,Math.min(1,(elapsed-1-i*.48)/.55));
+   const ease=1-Math.pow(1-t,3);
+   label.material.opacity=ease;
+   label.scale.set(2.1*ease,.49*ease,1);
+  });
+
+  document.getElementById("counter").textContent=
+   visible<100 ? `${visible} / 100 formas de decir te amo` : "100 idiomas. Un amor. Daniela. ❤️";
+
+  if(visible===100&&!finished){
+   finished=true;
+   document.getElementById("caption").textContent="Te amo, Daniela. En todos los idiomas y de todas las formas. ❤️";
+  }
+
+  flower.rotation.y+=.001;
+  particles.rotation.y+=.00035;
+ }
+
+ controls.update();
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
