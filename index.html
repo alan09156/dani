@@ -3,363 +3,894 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100 formas de amarte ❤️</title>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180b20">
+<title>Una pregunta para Daniela ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#09030a;color:white;font-family:Georgia,serif}
-canvas{display:block}
-.panel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;background:radial-gradient(circle,#511022,#09030a)}
-h1{font-size:clamp(36px,8vw,65px);color:#ff789f;margin-bottom:10px}
-p{font-size:19px;line-height:1.7;max-width:570px}
-button{padding:15px 28px;border:1px solid #ff91b4;border-radius:30px;background:#c20e35;color:white;font-size:17px;cursor:pointer;margin-top:15px}
-#letter{display:none}
-#counter{position:fixed;top:18px;width:100%;text-align:center;color:#ffd2e0;z-index:2;font-size:17px;pointer-events:none}
-#caption{position:fixed;bottom:22px;width:100%;text-align:center;color:#ffb2cf;font-size:20px;z-index:2;pointer-events:none;text-shadow:0 0 15px #ff286b}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 20% 20%, #522044 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #361539 0%, transparent 45%),
+        #180b20;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+#background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    display: none;
+    text-align: center;
+    padding: 40px 30px;
+    border: 1px solid #69415e;
+    border-radius: 28px;
+    background: #321c35;
+    box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+
+.screen.active {
+    display: block;
+    animation: enter .85s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.heart {
+    display: inline-block;
+    font-size: 65px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #ff4b9b88);
+    animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+h1 {
+    color: #ffc1dc;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ffb0d2;
+    font-size: 21px;
+    margin: 20px 0;
+}
+
+p {
+    color: #f6eaf1;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffabd0;
+    margin: 20px 0;
+}
+
+.final-message {
+    color: #ffafd4;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.names {
+    font-size: 25px;
+    color: #ff9dc9;
+    text-shadow: 0 0 20px #ff4d9d88;
+    margin: 15px 0 25px;
+}
+
+.small-text {
+    color: #d6b5ca;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    outline: none;
+    border-radius: 50px;
+    padding: 14px 30px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.next {
+    color: white;
+    background: linear-gradient(135deg,#ff4d9d,#ff85bb);
+    box-shadow: 0 7px 25px #ff4d9d55;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.yes {
+    color: white;
+    background: linear-gradient(135deg,#ff358e,#ff83bd);
+    box-shadow: 0 5px 25px #ff358e66;
+}
+
+.no {
+    color: #383038;
+    background: #f5edf2;
+}
+
+@media (max-width:480px) {
+    body { padding: 15px; }
+
+    .screen {
+        padding: 32px 20px;
+        border-radius: 23px;
+    }
+
+    h1 { font-size: 23px; }
+    h2 { font-size: 19px; }
+    p { font-size: 13px; }
+    .question { font-size: 19px; }
+    .heart { font-size: 55px; }
+    .buttons { gap: 12px; }
+    button { padding: 13px 24px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .heart,.screen.active {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div class="panel" id="intro">
-<h1>Para Daniela ❤️</h1>
-<p>Preparé algo especial para ti.</p>
-<button id="start">Encender sorpresa</button>
-</div>
+<canvas id="background"></canvas>
 
-<div class="panel" id="letter">
-<h1>Mi amor ❤️</h1>
-<p>Te amo tanto que quise crear esto por que veia que le dabas like y trate de hacerlo espero te guste mi amor</p>
-<button id="show">Comenzar espectáculo</button>
-</div>
+<main class="container">
 
-<div id="counter">Una flor, cien maneras de decirte te amo.</div>
-<div id="caption">Para Daniela. ❤️</div>
+    <!-- PANTALLA INICIAL -->
 
-<audio id="music" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+    <section id="inicio" class="screen active">
+
+        <div class="heart">❤️</div>
+
+        <h1>Hola, mi amor...</h1>
+
+        <p>
+            ¿Recuerdas la pregunta que te hice?
+            Esa que quizás parecía sencilla, pero que
+            para mí significa muchísimo.
+        </p>
+
+        <p>
+            He estado pensando en cómo volver a
+            preguntártelo y quería hacerlo de una
+            manera un poquito más especial.
+        </p>
+
+        <p>
+            Así que tómate un momento y sigue leyendo.
+            Tengo algo que decirte. ❤️
+        </p>
+
+        <button class="next" onclick="siguiente()">
+            Siguiente ❤️
+        </button>
+
+    </section>
+
+    <!-- PANTALLA DE LA PREGUNTA -->
+
+    <section id="pregunta" class="screen">
+
+        <div class="heart">💗</div>
+
+        <h1>¿La recuerdas?</h1>
+
+        <p class="question">
+            ¿La de si puedo ser tu novio?
+        </p>
+
+        <p>
+            Sé que quizá no esperabas que volviera
+            a preguntártelo, pero la verdad es que
+            me gustaría intentarlo contigo.
+        </p>
+
+        <p>
+            Quiero compartir momentos contigo,
+            hacerte reír, escucharte, apoyarte
+            y demostrarte lo importante que eres
+            para mí.
+        </p>
+
+        <p>
+            No espero que todo sea perfecto,
+            simplemente quiero que podamos
+            construir algo bonito juntos.
+        </p>
+
+        <h2>Entonces... ¿qué dices? 🥺</h2>
+
+        <div class="buttons">
+
+            <button class="yes" id="yesButton" onclick="aceptar()">
+                ¡SÍ! ❤️
+            </button>
+
+            <button class="no" id="noButton" onclick="rechazar()">
+                No 💔
+            </button>
+
+        </div>
+
+        <p class="small-text">
+            Elige con el corazón. ❤️
+        </p>
+
+    </section>
+
+    <!-- RESPUESTA SI -->
+
+    <section id="respuestaSi" class="screen">
+
+        <div class="heart">💖</div>
+
+        <h1>¡DIJISTE QUE SÍ!</h1>
+
+        <div class="names">
+            Daniela & Marcell
+        </div>
+
+        <p>
+            No tienes idea de lo feliz que me hace
+            saber que ahora podemos comenzar
+            esta historia juntos.
+        </p>
+
+        <p>
+            Quiero conocerte cada día un poquito más,
+            compartir risas, momentos especiales
+            y crear recuerdos que podamos guardar
+            con muchísimo cariño.
+        </p>
+
+        <p>
+            Prometo poner de mi parte, respetarte,
+            escucharte y demostrarte con hechos
+            lo mucho que significas para mí.
+        </p>
+
+        <p class="final-message">
+            Este es el comienzo de algo muy bonito.
+            Gracias por darme esta oportunidad.
+            Te quiero muchísimo. ❤️
+        </p>
+
+    </section>
+
+    <!-- RESPUESTA NO -->
+
+    <section id="respuestaNo" class="screen">
+
+        <div class="heart">🥹</div>
+
+        <h1>Bueno...</h1>
+
+        <p class="question">
+            Ya sé que estoy bien loco y todo,
+            ¿pero tanto así? JAJAJA.
+        </p>
+
+        <p>
+            No te voy a mentir, sí tenía muchísima
+            ilusión de que dijeras que sí.
+        </p>
+
+        <p>
+            Pero tampoco quiero que sientas presión.
+            Prefiero que seas sincera conmigo
+            y que estés cómoda con tu decisión.
+        </p>
+
+        <p>
+            Independientemente de tu respuesta,
+            gracias por tomarte el tiempo de leer
+            todo esto.
+        </p>
+
+        <p class="final-message">
+            Al menos ya sabes lo que siento por ti. ❤️
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FIREBASE -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
-document.getElementById("start").onclick=()=>{
- document.getElementById("intro").style.display="none";
- document.getElementById("letter").style.display="flex";
- document.getElementById("music").play().catch(()=>{});
+
+/* =================================
+   CONFIGURACION FIREBASE
+================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBvuhuMgPgj5-okRnVXO27cWNbFVMeq91E",
+    authDomain: "propuesta-daniela.firebaseapp.com",
+    projectId: "propuesta-daniela",
+    storageBucket: "propuesta-daniela.firebasestorage.app",
+    messagingSenderId: "614611555931",
+    appId: "1:614611555931:web:fac1caff7bf9c8cf6b117e"
 };
-document.getElementById("show").onclick=()=>{
- document.getElementById("letter").style.display="none";
- window.beginShow();
-};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+let respuestaEnviandose = false;
+
+/* =================================
+   GUARDAR RESPUESTA
+================================= */
+
+async function guardarRespuesta(respuesta) {
+
+    if (respuestaEnviandose) return false;
+
+    respuestaEnviandose = true;
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+
+    yesButton.disabled = true;
+    noButton.disabled = true;
+
+    try {
+
+        await db.collection("respuestas").add({
+
+            choice: respuesta,
+
+            createdAt:
+                firebase.firestore.FieldValue.serverTimestamp()
+
+        });
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error al guardar:", error);
+
+        alert(
+            "No se pudo registrar tu respuesta. " +
+            "Revisa tu conexión e inténtalo nuevamente."
+        );
+
+        respuestaEnviandose = false;
+
+        yesButton.disabled = false;
+        noButton.disabled = false;
+
+        return false;
+
+    }
+
+}
+
+/* =================================
+   CAMBIO DE PANTALLAS
+================================= */
+
+function mostrarPantalla(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+function siguiente() {
+
+    mostrarPantalla("pregunta");
+
+}
+
+async function rechazar() {
+
+    const guardado = await guardarRespuesta("no");
+
+    if (!guardado) return;
+
+    mostrarPantalla("respuestaNo");
+
+}
+
 </script>
 
-<script type="module">
-import * as THREE from "three";
-import {OrbitControls} from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+<script>
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x09030a);
-scene.fog=new THREE.FogExp2(0x09030a,.035);
+/* =================================
+   SISTEMA DE PARTICULAS
+================================= */
 
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
-camera.position.set(6,4.5,9);
+const canvas = document.getElementById("background");
+const ctx = canvas.getContext("2d");
 
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.3;
-document.body.appendChild(renderer.domElement);
+let particles = [];
+let animationId = null;
+let celebrationStarted = false;
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.autoRotate=true;
-controls.autoRotateSpeed=.25;
-controls.target.set(0,1.4,0);
-controls.enabled=false;
+let lastFirework = 0;
+let lastConfetti = 0;
 
-scene.add(new THREE.HemisphereLight(0xffd5e5,0x280916,2.1));
-const key=new THREE.DirectionalLight(0xffd2dc,3.5);
-key.position.set(4,8,5);
-scene.add(key);
-const glow=new THREE.PointLight(0xff174f,65,18);
-glow.position.set(-3,3,3);
-scene.add(glow);
-const goldLight=new THREE.PointLight(0xffb34f,35,15);
-goldLight.position.set(3,1,-3);
-scene.add(goldLight);
+const MAX_PARTICLES = 1800;
 
-const flower=new THREE.Group();
-flower.position.y=1.7;
-scene.add(flower);
+/* =================================
+   CONTROL DE PARTICULAS
+================================= */
 
-const red=new THREE.MeshPhysicalMaterial({color:0xa9002b,roughness:.25,clearcoat:1});
-const lightRed=new THREE.MeshPhysicalMaterial({color:0xe51b50,roughness:.22,clearcoat:1});
-const pink=new THREE.MeshPhysicalMaterial({color:0xff648e,roughness:.25,clearcoat:1});
-const green=new THREE.MeshStandardMaterial({color:0x155c30,roughness:.7});
-const gold=new THREE.MeshStandardMaterial({color:0xffc65a,metalness:.5,roughness:.3});
+function agregarParticula(particula) {
 
-// Tallo
-const stem=new THREE.Mesh(new THREE.CylinderGeometry(.055,.1,3.4,20),green);
-stem.position.y=-1.65;
-flower.add(stem);
+    if (particles.length < MAX_PARTICLES) {
+        particles.push(particula);
+    }
 
-// Hojas
-function leaf(side,y){
- const g=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),green);
- g.scale.set(.42,.08,.85);
- g.position.set(side*.34,y,0);
- g.rotation.z=side*-.35;
- g.rotation.y=side*.5;
- flower.add(g);
-}
-leaf(-1,-1.05);leaf(1,-1.85);
-
-// Geometría de pétalo curvo
-function petalGeometry(){
- const positions=[],indices=[],uvs=[];
- const rows=24,cols=20;
- for(let i=0;i<=rows;i++){
-  const t=i/rows;
-  for(let j=0;j<=cols;j++){
-   const u=(j/cols)*2-1;
-   const width=Math.sin(Math.PI*t)*(.12+.42*t);
-   const x=u*width;
-   const y=t*1.05;
-   const z=.22*Math.sin(Math.PI*t)+.2*u*u*Math.sin(Math.PI*t);
-   positions.push(x,y,z);
-   uvs.push(j/cols,t);
-  }
- }
- for(let i=0;i<rows;i++){
-  for(let j=0;j<cols;j++){
-   const a=i*(cols+1)+j,b=a+cols+1;
-   indices.push(a,b,a+1,b,b+1,a+1);
-  }
- }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
- geo.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));
- geo.setIndex(indices);
- geo.computeVertexNormals();
- return geo;
 }
 
-const petalGeo=petalGeometry();
-const petals=[];
-const layers=[
- {count:12,radius:.12,scale:1.05,height:0},
- {count:10,radius:.24,scale:.85,height:-.06},
- {count:8,radius:.34,scale:.68,height:-.13}
-];
+/* =================================
+   AJUSTAR CANVAS
+================================= */
 
-for(let layer=0;layer<layers.length;layer++){
- const data=layers[layer];
- for(let i=0;i<data.count;i++){
-  const pivot=new THREE.Group();
-  const angle=i/data.count*Math.PI*2+layer*.24;
-  pivot.rotation.y=angle;
-  pivot.position.y=data.height;
-  flower.add(pivot);
+function resizeCanvas() {
 
-  const mesh=new THREE.Mesh(petalGeo,[red,lightRed,pink][layer]);
-  mesh.scale.set(data.scale,data.scale,data.scale);
-  mesh.rotation.x=-1.25;
-  mesh.position.z=data.radius;
-  mesh.castShadow=true;
-  pivot.add(mesh);
-  petals.push({pivot,mesh,layer,i});
- }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
-// Capullo central
-const core=new THREE.Mesh(new THREE.SphereGeometry(.3,32,24),red);
-core.scale.set(1,.85,1);
-core.position.y=.18;
-flower.add(core);
+window.addEventListener("resize", resizeCanvas);
 
-// Centro dorado
-const center=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),gold);
-center.position.y=.25;
-flower.add(center);
+resizeCanvas();
 
-// Texto en sprites
-function makeText(text,color="#fff0f5"){
- const canvas=document.createElement("canvas");
- canvas.width=768;canvas.height=180;
- const ctx=canvas.getContext("2d");
- ctx.font="bold 55px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.shadowColor="#ff2c75";
- ctx.shadowBlur=22;
- ctx.fillStyle=color;
- ctx.fillText(text,384,90);
- const texture=new THREE.CanvasTexture(canvas);
- const sprite=new THREE.Sprite(new THREE.SpriteMaterial({
-  map:texture,transparent:true,depthWrite:false
- }));
- sprite.scale.set(2.1,.49,1);
- return sprite;
+/* =================================
+   FUEGOS ARTIFICIALES
+================================= */
+
+function explosion(x, y) {
+
+    const colors = [
+        "#ff4fa3",
+        "#ffb6d9",
+        "#ffffff",
+        "#ffd166",
+        "#c77dff"
+    ];
+
+    for (let i = 0; i < 65; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1.5;
+
+        agregarParticula({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 90 + Math.random() * 40,
+            maxLife: 130,
+
+            size: Math.random() * 2.5 + 1,
+
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ],
+
+            gravity: 0.035,
+            type: "firework"
+
+        });
+
+    }
+
 }
 
-// 100 traducciones
-const phrases=[
-"Español: Te amo","Inglés: I love you","Francés: Je t’aime",
-"Italiano: Ti amo","Portugués: Eu te amo","Alemán: Ich liebe dich",
-"Neerlandés: Ik hou van jou","Afrikáans: Ek is lief vir jou",
-"Sueco: Jag älskar dig","Noruego: Jeg elsker deg",
-"Danés: Jeg elsker dig","Finlandés: Rakastan sinua",
-"Islandés: Ég elska þig","Irlandés: Tá grá agam duit",
-"Galés: Rwy’n dy garu di","Catalán: T’estimo",
-"Gallego: Quérote","Euskera: Maite zaitut",
-"Rumano: Te iubesc","Latín: Te amo",
-"Griego: Σ’ αγαπώ","Ruso: Я тебя люблю",
-"Ucraniano: Я тебе кохаю","Polaco: Kocham cię",
-"Checo: Miluji tě","Eslovaco: Ľúbim ťa",
-"Húngaro: Szeretlek","Croata: Volim te",
-"Serbio: Волим те","Bosnio: Volim te",
-"Esloveno: Ljubim te","Búlgaro: Обичам те",
-"Macédonio: Те сакам","Albanés: Të dua",
-"Turco: Seni seviyorum","Árabe: أحبك",
-"Hebreo: אני אוהב אותך","Persa: دوستت دارم",
-"Kurdo: Ez ji te hez dikim","Armenio: Ես քեզ սիրում եմ",
-"Georgiano: მიყვარხარ","Hindi: मैं तुमसे प्यार करता हूँ",
-"Urdu: میں تم سے محبت کرتا ہوں","Bengalí: আমি তোমাকে ভালোবাসি",
-"Punjabi: ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","Gujarati: હું તને પ્રેમ કરું છું",
-"Maratí: माझं तुझ्यावर प्रेम आहे","Nepalí: म तिमीलाई माया गर्छु",
-"Cingalés: මම ඔයාට ආදරෙයි","Tamil: நான் உன்னை காதலிக்கிறேன்",
-"Telugu: నేను నిన్ను ప్రేమిస్తున్నాను","Canarés: ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
-"Malayalam: ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു","Tailandés: ฉันรักคุณ",
-"Vietnamita: Anh yêu em","Indonesio: Aku cinta kamu",
-"Malayo: Saya cintakan awak","Filipino: Mahal kita",
-"Javanés: Aku tresna karo kowe","Sundanés: Abdi bogoh ka anjeun",
-"Chino: 我爱你","Cantonés: 我愛你",
-"Japonés: 愛してる","Coreano: 사랑해",
-"Mongol: Би чамд хайртай","Birmano: မင်းကိုချစ်တယ်",
-"Jemer: ខ្ញុំស្រឡាញ់អ្នក","Lao: ຂ້ອຍຮັກເຈົ້າ",
-"Maorí: Aroha ahau ki a koe","Hawaiano: Aloha wau iā ʻoe",
-"Suajili: Nakupenda","Zulú: Ngiyakuthanda",
-"Xhosa: Ndiyakuthanda","Yoruba: Mo nifẹ rẹ",
-"Igbo: A hụrụ m gị n’anya","Hausa: Ina son ka",
-"Somalí: Waan ku jeclahay","Amhárico: እወድሃለሁ",
-"Malagasy: Tiako ianao","Esperanto: Mi amas vin",
-"Luxemburgués: Ech hunn dech gär","Yidis: איך האָב דיך ליב",
-"Estonio: Ma armastan sind","Letón: Es tevi mīlu",
-"Lituano: Aš tave myliu","Bielorruso: Я цябе кахаю",
-"Vasco: Maite zaitut","Maltés: Inħobbok",
-"Kurdo sorani: خۆشم دەوێیت","Pashto: زه تا سره مینه لرم",
-"Uzbeco: Men seni sevaman","Kazajo: Мен сені сүйемін",
-"Kirguís: Мен сени сүйөм","Azerí: Mən səni sevirəm",
-"Suajili: Nakupenda","Samoano: Ou te alofa ia te oe",
-"Tahitiano: Ua here au ia oe","Fiyiano: Au domoni iko"
-];
+/* =================================
+   CONFETI
+================================= */
 
-// Aparición de las 100 frases
-const wordGroup=new THREE.Group();
-scene.add(wordGroup);
-const labels=[];
+function confetti() {
 
-phrases.forEach((phrase,i)=>{
- const sprite=makeText(phrase);
- const angle=i*2.399;
- const radius=2.1+(i%4)*.38;
- const height=.35+(i%9)*.37;
- sprite.position.set(
-  Math.cos(angle)*radius,
-  height,
-  Math.sin(angle)*radius
- );
- sprite.material.opacity=0;
- sprite.scale.set(0,0,1);
- wordGroup.add(sprite);
- labels.push(sprite);
-});
+    const colors = [
+        "#ff4fa3",
+        "#ffffff",
+        "#ffd166",
+        "#ff85bb",
+        "#c77dff"
+    ];
 
-// Partículas luminosas
-const particleCount=900;
-const particlePositions=new Float32Array(particleCount*3);
-for(let i=0;i<particleCount;i++){
- particlePositions[i*3]=(Math.random()-.5)*13;
- particlePositions[i*3+1]=Math.random()*9-2;
- particlePositions[i*3+2]=(Math.random()-.5)*13;
+    for (let i = 0; i < 120; i++) {
+
+        agregarParticula({
+
+            x: Math.random() * window.innerWidth,
+
+            y: -Math.random() * window.innerHeight * 0.7,
+
+            vx: (Math.random() - 0.5) * 2.5,
+
+            vy: Math.random() * 3 + 1.5,
+
+            life: 300 + Math.random() * 80,
+
+            maxLife: 380,
+
+            size: Math.random() * 5 + 3,
+
+            color: colors[
+                Math.floor(Math.random() * colors.length)
+            ],
+
+            gravity: 0.018,
+
+            rotation: Math.random() * Math.PI,
+
+            rotationSpeed: (Math.random() - 0.5) * 0.12,
+
+            type: "confetti"
+
+        });
+
+    }
+
 }
-const particleGeo=new THREE.BufferGeometry();
-particleGeo.setAttribute("position",new THREE.BufferAttribute(particlePositions,3));
-const particleMat=new THREE.PointsMaterial({
- color:0xff9cbe,size:.045,transparent:true,opacity:.8
-});
-const particles=new THREE.Points(particleGeo,particleMat);
-scene.add(particles);
 
-// Piso oscuro
-const floor=new THREE.Mesh(
- new THREE.CircleGeometry(5,64),
- new THREE.MeshStandardMaterial({color:0x180913,roughness:.8})
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.2;
-scene.add(floor);
+/* =================================
+   CORAZON DE PARTICULAS
+================================= */
 
-// Estado del espectáculo
-let started=false;
-let startTime=0;
-let finished=false;
+function crearCorazon() {
 
-window.beginShow=()=>{
- started=true;
- startTime=performance.now();
- controls.enabled=true;
- document.getElementById("caption").textContent="Una flor. Cien idiomas. Un solo sentimiento. ❤️";
-};
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight * 0.30;
 
-function animate(){
- requestAnimationFrame(animate);
- const now=performance.now();
+    const scale = Math.min(window.innerWidth / 42, 12);
 
- if(started){
-  const elapsed=(now-startTime)/1000;
+    for (
+        let t = 0;
+        t < Math.PI * 2;
+        t += 0.025
+    ) {
 
-  // Apertura progresiva de pétalos
-  petals.forEach((p,i)=>{
-   const delay=i*.13;
-   const t=Math.max(0,Math.min(1,(elapsed-delay)/2.2));
-   const ease=1-Math.pow(1-t,3);
-   p.mesh.rotation.x=-1.25+1.65*ease;
-   p.mesh.position.z=(.12+p.layer*.12)+.16*ease;
-  });
+        const x = 16 * Math.pow(Math.sin(t), 3);
 
-  // 100 mensajes, uno cada 0.48 segundos
-  const visible=Math.min(100,Math.floor(Math.max(0,elapsed-1)*2.1));
-  labels.forEach((label,i)=>{
-   const t=Math.max(0,Math.min(1,(elapsed-1-i*.48)/.55));
-   const ease=1-Math.pow(1-t,3);
-   label.material.opacity=ease;
-   label.scale.set(2.1*ease,.49*ease,1);
-  });
+        const y = -(
+            13 * Math.cos(t)
+            - 5 * Math.cos(2 * t)
+            - 2 * Math.cos(3 * t)
+            - Math.cos(4 * t)
+        );
 
-  document.getElementById("counter").textContent=
-   visible<100 ? `${visible} / 100 formas de decir te amo` : "100 idiomas. Un amor. Daniela. ❤️";
+        agregarParticula({
 
-  if(visible===100&&!finished){
-   finished=true;
-   document.getElementById("caption").textContent="Te amo, Daniela. En todos los idiomas y de todas las formas. ❤️";
-  }
+            x: centerX + x * scale,
+            y: centerY + y * scale,
 
-  flower.rotation.y+=.001;
-  particles.rotation.y+=.00035;
- }
+            originalX: centerX + x * scale,
+            originalY: centerY + y * scale,
 
- controls.update();
- renderer.render(scene,camera);
+            vx: 0,
+            vy: 0,
+
+            life: Infinity,
+            maxLife: Infinity,
+
+            size: 1.8 + Math.random() * 1.2,
+
+            color: Math.random() > 0.5
+                ? "#ff4fa3"
+                : "#ffb6d9",
+
+            gravity: 0,
+
+            phase: Math.random() * Math.PI * 2,
+
+            type: "heart"
+
+        });
+
+    }
+
 }
-animate();
 
-window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
+/* =================================
+   ANIMACION PRINCIPAL
+================================= */
+
+function animar(timestamp = 0) {
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    // FUEGOS ARTIFICIALES EN BUCLE
+
+    if (timestamp - lastFirework >= 950) {
+
+        explosion(
+            window.innerWidth * (0.12 + Math.random() * 0.76),
+            window.innerHeight * (0.08 + Math.random() * 0.48)
+        );
+
+        lastFirework = timestamp;
+
+    }
+
+    // CONFETI RECURRENTE
+
+    if (timestamp - lastConfetti >= 3800) {
+
+        confetti();
+
+        lastConfetti = timestamp;
+
+    }
+
+    const time = timestamp * 0.0015;
+
+    // ACTUALIZAR PARTICULAS
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+
+        const p = particles[i];
+
+        if (p.type === "heart") {
+
+            p.x = p.originalX + Math.sin(time + p.phase) * 2;
+
+            p.y = p.originalY + Math.cos(time + p.phase) * 2;
+
+        } else {
+
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vy += p.gravity;
+
+            p.life--;
+
+            if (p.type === "confetti") {
+                p.rotation += p.rotationSpeed;
+            }
+
+            if (
+                p.life <= 0 ||
+                p.y > window.innerHeight + 35 ||
+                p.x < -40 ||
+                p.x > window.innerWidth + 40
+            ) {
+
+                particles.splice(i, 1);
+
+                continue;
+
+            }
+
+        }
+
+        const alpha = p.type === "heart"
+            ? 0.9
+            : Math.max(0, p.life / p.maxLife);
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+
+        if (p.type === "confetti") {
+
+            ctx.save();
+
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+
+            ctx.fillRect(
+                -p.size / 2,
+                -p.size / 2,
+                p.size,
+                p.size * 1.8
+            );
+
+            ctx.restore();
+
+        } else {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                p.x,
+                p.y,
+                p.size,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+        }
+
+    }
+
+    ctx.globalAlpha = 1;
+
+    // NOMBRES DENTRO DEL CORAZON
+
+    if (celebrationStarted) {
+
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight * 0.30;
+
+        ctx.save();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.shadowColor = "#ff4fa3";
+        ctx.shadowBlur = 18;
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.font = "700 17px Poppins, sans-serif";
+
+        ctx.fillText(
+            "Daniela",
+            centerX,
+            centerY - 5
+        );
+
+        ctx.fillStyle = "#ffb6d9";
+
+        ctx.font = "600 14px Poppins, sans-serif";
+
+        ctx.fillText(
+            "& Marcell",
+            centerX,
+            centerY + 15
+        );
+
+        ctx.restore();
+
+    }
+
+    animationId = requestAnimationFrame(animar);
+
+}
+
+/* =================================
+   RESPUESTA SI
+================================= */
+
+async function aceptar() {
+
+    if (celebrationStarted || respuestaEnviandose) {
+        return;
+    }
+
+    const guardado = await guardarRespuesta("si");
+
+    if (!guardado) return;
+
+    mostrarPantalla("respuestaSi");
+
+    celebrationStarted = true;
+
+    particles = [];
+
+    crearCorazon();
+
+    confetti();
+
+    lastFirework = 0;
+    lastConfetti = 0;
+
+    if (animationId === null) {
+
+        animationId = requestAnimationFrame(animar);
+
+    }
+
+}
+
 </script>
+
 </body>
 </html>
